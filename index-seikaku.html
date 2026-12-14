@@ -135,7 +135,7 @@ function result(){
  <h3>解説</h3><p class="note" style="margin-top:0">各質問の横の棒は、その回答が結果を男性寄りにしたか女性寄りにしたかを示しています。青い棒は男性寄り、赤い棒は女性寄りです。棒が長いほど、その質問の影響が大きかったということです。</p>
  <div class="contrib">${order.filter(i=>i in contrib).map(i=>{const c=contrib[i];
    const w=Math.abs(c)/maxc*50,left=c>=0?50:50-w,col=c>=0?'#30506e':'#c0504d';
-   return `<div class="crow"><div>${QS[i][0]}<br><span style="color:#999">${LABELS[answers[i]-1]} → ${Math.abs(answers[i]-MEANS[CODES[i]][0])<=Math.abs(answers[i]-MEANS[CODES[i]][1])?'男性の平均に近い':'女性の平均に近い'}</span></div>
+   return `<div class="crow"><div>${QS[i][0]}<br><span style="color:#999">${LABELS[answers[i]-1]} → ${Math.abs(answers[i]-MEANS[CODES[i]][0])<=Math.abs(answers[i]-MEANS[CODES[i]][1])?'男性平均寄り':'女性平均寄り'}</span></div>
    <div class="barwrap"><div class="bar" style="left:${left}%;width:${w}%;background:${col}"></div></div></div>`}).join('')}
  </div>
  <p class="note">性格に関する質問への回答から、英語圏と東アジアの回答者の中でどれほど男性寄り／女性寄りの回答パターンかを示しています。分布は英語圏と東アジアの回答者との比較（参考値）です。年齢±1歳の回答者を重み100%とし、年齢が離れるほど重みを弱めています。性別判定に使った${sexTotal}問版は、評価用データで男女を${(ACCURACY[String(a)][String(sexTotal)]*100).toFixed(1)}%の正答率で当てました。あなたの回答は${maleLean?'男性':'女性'}寄り上位${topTxt}%で、${maleLean?'男性':'女性'}である確率は${Math.round((maleLean?p:1-p)*100)}%です。男性の中では${maleLean?'男性':'女性'}寄り上位${topMale}%、女性の中では${maleLean?'男性':'女性'}寄り上位${topFemale}%にあたります。</p>
