@@ -217,7 +217,6 @@ function result(){
  <p class="note" id="sendmsg"></p>
 </div>
  <button class="share" onclick="share(${JSON.stringify(maleLean)},'${topTxt}',${Math.round((maleLean?p:1-p)*100)},${traitRank(a,'開放性')},${traitRank(a,'同調性')})">結果をXで共有</button>
- <div class="row"><button class="back" onclick="step=total-1;render()">戻る</button><button class="retry" onclick="retry()">再挑戦</button></div>
  </div>`;
  drawDist(m,p);
 }
